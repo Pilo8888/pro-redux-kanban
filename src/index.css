@@ -66,3 +66,12 @@ p {
   flex: 1;
 }
 
+.page {
+  padding: 1.25rem;
+}
+
+.page-title {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
