@@ -87,3 +87,24 @@ p {
   white-space: nowrap;
 }
 
+.button-primary {
+  background: var(--primary);
+  color: var(--primary-text);
+}
+
+.button-ghost {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.button-danger {
+  background: transparent;
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.button:hover {
+  filter: brightness(1.1);
+}
+
