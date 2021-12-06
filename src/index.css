@@ -142,3 +142,12 @@ p {
   color: var(--text-muted);
 }
 
+.board-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
