@@ -151,3 +151,29 @@ p {
   gap: 1rem;
 }
 
+.board-tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.board-tile-title {
+  font-size: 1.1rem;
+}
+
+.board-tile-meta {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.board-tile-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
