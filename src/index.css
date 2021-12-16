@@ -177,3 +177,7 @@ p {
   margin-top: auto;
 }
 
+.not-found p {
+  margin-bottom: 1rem;
+}
+
