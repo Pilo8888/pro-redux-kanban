@@ -125,6 +125,21 @@ p {
   outline-offset: -1px;
 }
 
+.editable-title {
+  cursor: text;
+}
+
+.editable-input {
+  font: inherit;
+  font-weight: 600;
+  padding: 0.15rem 0.35rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text);
+  width: 100%;
+}
+
 .form-actions {
   display: flex;
   gap: 0.5rem;
