@@ -205,6 +205,21 @@ p {
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
 }
 
+.card-label {
+  display: block;
+  width: 40px;
+  height: 6px;
+  border-radius: 3px;
+  margin-bottom: 0.4rem;
+}
+
+.label-green { background: var(--label-green); }
+.label-yellow { background: var(--label-yellow); }
+.label-orange { background: var(--label-orange); }
+.label-red { background: var(--label-red); }
+.label-purple { background: var(--label-purple); }
+.label-blue { background: var(--label-blue); }
+
 .not-found p {
   margin-bottom: 1rem;
 }
