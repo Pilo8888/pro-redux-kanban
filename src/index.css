@@ -236,6 +236,23 @@ p {
   overflow: hidden;
 }
 
+.add-card-button {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  text-align: left;
+  padding: 0.4rem;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.add-card-button:hover {
+  background: var(--border);
+  color: var(--text);
+}
+
 .not-found p {
   margin-bottom: 1rem;
 }
