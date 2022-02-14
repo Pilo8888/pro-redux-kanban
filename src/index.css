@@ -229,6 +229,16 @@ p {
   color: var(--text-muted);
 }
 
+.card-list {
+  min-height: 2rem;
+  border-radius: 6px;
+  transition: background 0.15s;
+}
+
+.card-list-over {
+  background: var(--drop-bg);
+}
+
 .card {
   background: var(--surface);
   border-radius: 6px;
