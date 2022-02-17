@@ -28,3 +28,6 @@ export const cardAdded = createAction(
   })
 );
 
+export const cardDeleted = createAction('cards/cardDeleted');
+
+export const cardMoved = createAction('cards/cardMoved');
