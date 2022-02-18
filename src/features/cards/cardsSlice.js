@@ -4,6 +4,7 @@ import {
   columnDeleted,
   cardAdded,
   cardDeleted,
+  cardMoved,
 } from '../../app/sharedActions';
 
 const cardsAdapter = createEntityAdapter();
@@ -22,6 +23,10 @@ const cardsSlice = createSlice({
       .addCase(cardDeleted, (state, action) => {
         cardsAdapter.removeOne(state, action.payload.cardId);
       })
+      .addCase(cardMoved, (state, action) => {
+        const { cardId, destinationColumnId } = action.payload;
+        state.entities[cardId].columnId = destinationColumnId;
+      })
       .addCase(columnDeleted, (state, action) => {
         cardsAdapter.removeMany(state, action.payload.cardIds);
       })
@@ -32,7 +37,7 @@ const cardsSlice = createSlice({
 });
 
 export const { cardUpdated } = cardsSlice.actions;
-export { cardAdded, cardDeleted };
+export { cardAdded, cardDeleted, cardMoved };
 
 export const {
   selectById: selectCardById,
