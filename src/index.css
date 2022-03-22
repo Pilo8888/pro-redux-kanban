@@ -218,6 +218,27 @@ p {
   white-space: nowrap;
 }
 
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.filter-input {
+  max-width: 260px;
+}
+
+.filter-select {
+  width: auto;
+}
+
+.filter-summary {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
 .board-scroll {
   display: flex;
   align-items: flex-start;
