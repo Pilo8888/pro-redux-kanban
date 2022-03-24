@@ -5,8 +5,10 @@ import { DragDropContext, Droppable } from 'react-beautiful-dnd';
 import { boardRenamed, columnsReordered, selectBoardById } from '../features/boards/boardsSlice';
 import { columnAdded } from '../features/columns/columnsSlice';
 import { cardMoved, selectCardById } from '../features/cards/cardsSlice';
+import { selectBoardCardStats } from '../selectors/boardSelectors';
 import Column from '../components/Column';
 import CardModal from '../components/CardModal';
+import FilterBar from '../components/FilterBar';
 import EditableTitle from '../components/EditableTitle';
 
 export default function BoardPage() {
@@ -17,6 +19,9 @@ export default function BoardPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const filterText = searchParams.get('q') ?? '';
   const filterLabel = searchParams.get('label') ?? 'all';
+  const stats = useSelector((state) =>
+    selectBoardCardStats(state, boardId, filterText, filterLabel)
+  );
 
   const [openCardId, setOpenCardId] = useState(null);
   const openCard = useSelector((state) =>
@@ -36,6 +41,13 @@ export default function BoardPage() {
         </Link>
       </div>
     );
+  }
+
+  function handleFilterChange({ text, label }) {
+    const params = {};
+    if (text) params.q = text;
+    if (label !== 'all') params.label = label;
+    setSearchParams(params, { replace: true });
   }
 
   function handleAddColumn(event) {
@@ -90,6 +102,14 @@ export default function BoardPage() {
           onSave={(title) => dispatch(boardRenamed({ id: boardId, title }))}
         />
       </div>
+
+      <FilterBar
+        text={filterText}
+        label={filterLabel}
+        onChange={handleFilterChange}
+        matching={stats.matching}
+        total={stats.total}
+      />
 
       <DragDropContext onDragEnd={handleDragEnd}>
         <div className="board-scroll">
